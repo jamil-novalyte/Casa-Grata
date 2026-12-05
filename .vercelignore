@@ -1,0 +1,8 @@
+node_modules
+.pnpm-store
+.manus-logs
+dist
+niche-policy-app
+attached_assets
+**/*.bak
+agent-transcripts
