@@ -179,7 +179,7 @@ export const cartLinesRemoveMutation = `
 
 export function readStorefrontConfig(source: Window["__MANUS_CONFIG__"] | undefined = typeof window === "undefined" ? undefined : window.__MANUS_CONFIG__): StorefrontConfig {
   const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-  const rawDomain = source?.shopifyStoreDomain || viteEnv.VITE_SHOPIFY_STORE_DOMAIN || "curated-home-ysimq51x.myshopify.com";
+  const rawDomain = source?.shopifyStoreDomain || viteEnv.VITE_SHOPIFY_STORE_DOMAIN || "1sh03p-7h.myshopify.com";
   const rawToken = source?.shopifyStorefrontToken || viteEnv.VITE_SHOPIFY_STOREFRONT_PUBLIC_TOKEN || "";
   const domain = rawDomain.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return {

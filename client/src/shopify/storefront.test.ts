@@ -188,7 +188,7 @@ describe("shopify responses", () => {
   it("reads cart lines and ignores a cart without a checkout url", () => {
     const cart = parseCart({
       id: "gid://shopify/Cart/1",
-      checkoutUrl: "https://curated-home-ysimq51x.myshopify.com/cart/c/1",
+      checkoutUrl: "https://1sh03p-7h.myshopify.com/cart/c/1",
       cost: { subtotalAmount: { amount: "850.0", currencyCode: "USD" } },
       lines: { nodes: [{ id: "gid://shopify/CartLine/1", quantity: 2, merchandise: { id: "gid://shopify/ProductVariant/9", title: "Default", availableForSale: true, price: { amount: "425.0", currencyCode: "USD" }, product: { handle: "slot-table-lamp", title: "Slot Table Lamp" } } }] },
     });
@@ -197,9 +197,9 @@ describe("shopify responses", () => {
   });
 
   it("builds the store endpoint only when a public token is present", () => {
-    const config = { storeDomain: "curated-home-ysimq51x.myshopify.com", publicToken: "", apiVersion: "2026-10" };
+    const config = { storeDomain: "1sh03p-7h.myshopify.com", publicToken: "", apiVersion: "2026-10" };
     expect(storefrontConfigured(config)).toBe(false);
-    expect(storefrontEndpoint({ ...config, publicToken: "public" })).toBe("https://curated-home-ysimq51x.myshopify.com/api/2026-10/graphql.json");
+    expect(storefrontEndpoint({ ...config, publicToken: "public" })).toBe("https://1sh03p-7h.myshopify.com/api/2026-10/graphql.json");
     expect(cartCreateMutation).toContain("cartCreate");
     expect(cartQuery).toContain("checkoutUrl");
     expect(cartLinesAddMutation).toContain("cartLinesAdd");
