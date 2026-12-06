@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowDownRight, ArrowRight, Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
 import { storeEmail } from "@/data/catalog";
 import { saveNewsletterSignup } from "@/data/conciergeStore";
 import { useCart } from "@/contexts/CartContext";
 import { useTheme } from "@/contexts/ThemeContext";
-import { PredictiveSearch } from "@/components/PredictiveSearch";
+import { PredictiveSearch, SearchTriggerButton } from "@/components/PredictiveSearch";
 
 export function BrandMonogram({ inverse = false, className = "" }: { inverse?: boolean; className?: string }) {
   if (inverse) {
@@ -36,12 +36,15 @@ const furnitureCategories = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [furnitureOpen, setFurnitureOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const furnitureMenu = useRef<HTMLDivElement>(null);
   const { count, products, rooms, collections } = useCart();
   const { theme, toggleTheme } = useTheme();
   const [location] = useLocation();
   const path = location.split("?")[0];
   const closeMenus = () => { setOpen(false); setFurnitureOpen(false); };
+  const openSearch = useCallback(() => { setOpen(false); setFurnitureOpen(false); setSearchOpen(true); }, []);
+  const closeSearch = useCallback(() => { setSearchOpen(false); }, []);
   useEffect(() => { setFurnitureOpen(false); setOpen(false); }, [location]);
   useEffect(() => {
     if (!furnitureOpen) return;
@@ -130,12 +133,13 @@ export function SiteHeader() {
           <Link className={path.startsWith("/styling") ? "is-current" : ""} href="/styling" onClick={closeMenus}><span className="nav-index">05</span>Styling</Link>
         </nav>
         <div className="header-actions">
+          <SearchTriggerButton onOpen={openSearch} />
           <button className="icon-button theme-toggle" aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}<span className="theme-toggle-label">{theme === "light" ? "Dark" : "Light"}</span></button>
           <Link href="/cart" className="bag-link" aria-label={`Bag, ${count} items`}><ShoppingBag size={19} /><span>Bag</span><span className="bag-count">{count}</span></Link>
         </div>
       </div>
-      <PredictiveSearch />
     </header>
+    <PredictiveSearch open={searchOpen} onOpen={openSearch} onClose={closeSearch} />
   </>;
 }
 
