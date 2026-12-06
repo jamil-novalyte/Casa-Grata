@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowDownRight, ArrowRight, Menu, Moon, Search, ShoppingBag, Sun, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
 import { storeEmail } from "@/data/catalog";
 import { saveNewsletterSignup } from "@/data/conciergeStore";
 import { useCart } from "@/contexts/CartContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { PredictiveSearch } from "@/components/PredictiveSearch";
 
 export function BrandMonogram({ inverse = false, className = "" }: { inverse?: boolean; className?: string }) {
   if (inverse) {
@@ -35,21 +36,12 @@ const furnitureCategories = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [furnitureOpen, setFurnitureOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [search, setSearch] = useState("");
   const furnitureMenu = useRef<HTMLDivElement>(null);
   const { count, products, rooms, collections } = useCart();
   const { theme, toggleTheme } = useTheme();
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
   const path = location.split("?")[0];
   const closeMenus = () => { setOpen(false); setFurnitureOpen(false); };
-  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmed = search.trim();
-    navigate(trimmed ? `/shop?q=${encodeURIComponent(trimmed)}` : "/shop");
-    setSearchOpen(false);
-    closeMenus();
-  };
   useEffect(() => { setFurnitureOpen(false); setOpen(false); }, [location]);
   useEffect(() => {
     if (!furnitureOpen) return;
@@ -138,12 +130,11 @@ export function SiteHeader() {
           <Link className={path.startsWith("/styling") ? "is-current" : ""} href="/styling" onClick={closeMenus}><span className="nav-index">05</span>Styling</Link>
         </nav>
         <div className="header-actions">
-          <button className="icon-button search-trigger" aria-label="Search" onClick={() => setSearchOpen((value) => !value)}><Search size={19} /></button>
           <button className="icon-button theme-toggle" aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} aria-pressed={theme === "dark"} onClick={toggleTheme}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}<span className="theme-toggle-label">{theme === "light" ? "Dark" : "Light"}</span></button>
           <Link href="/cart" className="bag-link" aria-label={`Bag, ${count} items`}><ShoppingBag size={19} /><span>Bag</span><span className="bag-count">{count}</span></Link>
         </div>
       </div>
-      {searchOpen && <form className="search-popover" onSubmit={submitSearch} role="search"><label className="sr-only" htmlFor="site-search">Search the edit</label><input id="site-search" autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search rooms, materials, pieces…" /><button className="button button-dark" type="submit">Search <ArrowRight size={15} /></button><button className="icon-button" type="button" onClick={() => setSearchOpen(false)} aria-label="Close search"><X size={18} /></button></form>}
+      <PredictiveSearch />
     </header>
   </>;
 }

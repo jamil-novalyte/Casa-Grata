@@ -1326,3 +1326,317 @@ h1 em, h2 em { font-weight: 400; color: var(--olive); }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Always-Visible Predictive Search Bar & Instant Autocomplete Dropdown
+   ========================================================================== */
+
+.header-search-band {
+  border-top: 1px solid var(--border-soft);
+  background: var(--paper);
+}
+
+.header-search-inner {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 10px 5.1vw;
+}
+
+.predictive-search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 6px 0 15px;
+  background: var(--ivory);
+  border: 1px solid var(--border-soft);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.predictive-search-form:focus-within,
+.predictive-search-form.is-open {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 2px rgba(115, 117, 99, .14);
+}
+
+.predictive-search-icon {
+  color: var(--olive);
+  flex-shrink: 0;
+}
+
+.predictive-search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--charcoal);
+  font-size: 14px;
+  padding: 10px 4px;
+}
+
+.predictive-search-form input::placeholder {
+  color: var(--ink-soft);
+}
+
+.predictive-clear-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.predictive-clear-btn:hover {
+  color: var(--charcoal);
+}
+
+.predictive-kbd {
+  padding: 3px 7px;
+  border: 1px solid var(--border-soft);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: .06em;
+  flex-shrink: 0;
+}
+
+.predictive-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .18s ease;
+}
+
+.predictive-submit-btn:hover {
+  background: var(--olive);
+}
+
+.predictive-dropdown {
+  position: absolute;
+  left: 5.1vw;
+  right: 5.1vw;
+  top: calc(100% - 4px);
+  z-index: 45;
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.68fr);
+  gap: 28px;
+  padding: 24px 26px 26px;
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 28px 60px rgba(24, 26, 23, .16);
+  max-height: min(72dvh, 560px);
+  overflow-y: auto;
+}
+
+.predictive-sidebar {
+  border-right: 1px solid var(--border-soft);
+  padding-right: 22px;
+}
+
+.predictive-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.predictive-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.predictive-chip:hover {
+  border-color: var(--olive);
+  background: var(--accent);
+}
+
+.predictive-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.predictive-shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background .15s ease;
+}
+
+.predictive-shortcut-item:hover {
+  background: var(--ivory);
+}
+
+.predictive-shortcut-item small {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--olive);
+}
+
+.predictive-shortcut-item strong {
+  font: 500 17px/1.2 'Newsreader', Georgia, serif;
+}
+
+.predictive-empty-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.predictive-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.predictive-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.predictive-product-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 9px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.predictive-product-item:hover,
+.predictive-product-item.is-active {
+  background: var(--ivory);
+  border-color: var(--olive);
+}
+
+.predictive-product-thumb {
+  width: 64px;
+  height: 76px;
+  background: var(--limestone);
+  overflow: hidden;
+}
+
+.predictive-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.predictive-product-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.predictive-product-info strong {
+  font: 500 16px/1.22 'Newsreader', Georgia, serif;
+  color: var(--charcoal);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.predictive-product-info small {
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.predictive-product-info span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-top: 2px;
+}
+
+.search-highlight {
+  background: rgba(115, 117, 99, .24);
+  color: inherit;
+  padding: 0 2px;
+}
+
+.predictive-no-results {
+  padding: 20px 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.dark .predictive-dropdown {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, .45);
+}
+
+.dark .search-highlight {
+  background: rgba(183, 185, 159, .28);
+}
+
+@media (max-width: 900px) {
+  .predictive-dropdown {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  .predictive-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-search-inner {
+    padding: 8px 16px;
+  }
+  .predictive-kbd {
+    display: none;
+  }
+  .predictive-submit-btn {
+    padding: 0 11px;
+    font-size: 10px;
+  }
+  .predictive-dropdown {
+    left: 16px;
+    right: 16px;
+  }
+  .predictive-product-grid {
+    grid-template-columns: 1fr;
+  }
+}
